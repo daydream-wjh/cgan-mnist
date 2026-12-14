@@ -1,5 +1,7 @@
 # cgan-mnist
 
+[![访客统计](https://visitor-badge.laobi.icu/badge?page_id=daydream-wjh.cgan-mnist&left_text=Visitors&logo=github)](#访客统计)
+
 条件生成对抗网络（Conditional GAN）生成 **MNIST 手写数字**：给定标签 0–9 与一个 100 维噪声向量，生成对应类别的 32×32 灰度数字图像。含训练脚本、Gradio 采样 demo，以及从第 0 轮到第 50 轮的检查点与按迭代轮次落盘的生成样例。
 
 ## 项目简介
@@ -255,3 +257,13 @@ python app.py --share                           # 额外生成 gradio 公网临�
 | `app.py` | Gradio 2/3 的 `gr.inputs.*` / `gr.outputs.*` 旧 API | Gradio 4+ 的 `gr.Interface` + `gr.Dropdown` / `gr.Slider` / `gr.Image` |
 | `app.py` | 无启动参数、import 期 `plt.show()`、`torch.load` 无 `map_location` | 新增 `--ckpt` / `--share` / `--port` 与 `main()` 保护；删掉 import 期的 `plt.show()`；`torch.load` 带 `map_location` + `weights_only` 兼容 |
 
+## 访客统计
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/visitor-stats/visitor-trend-dark.svg">
+  <img alt="访客趋势折线图：GitHub 官方流量统计的每日页面浏览量与独立访客数" src="docs/assets/visitor-stats/visitor-trend-light.svg" width="860">
+</picture>
+
+折线图数据来自 GitHub 官方 Traffic API：蓝线是每日页面浏览量（PV），橙线是每日独立访客数（UV，按日去重）。GitHub 只保留最近 14 天明细，[GitHub Actions 工作流](.github/workflows/visitor-stats.yml)每天把最新数据合并进[仓库内历史记录](docs/assets/visitor-stats/history.json)，再绘制成最近 30 天的趋势图（不足 30 天时展示已有全部天数）。
+
+顶部访客徽章由第三方按图片加载次数计数，与这里的 GitHub 官方流量口径不同，两者数值会有差异；徽章与图表都只与仓库页面有关。
